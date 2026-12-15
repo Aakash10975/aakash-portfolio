@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aakash Aggarwal | Data Engineer &amp; Architect</title>
+<meta name="description" content="Aakash Aggarwal, Senior Data Engineer II at American Express. Data platform architecture, event streaming and distributed processing.">
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#f7f6f0;color:#152d2b;font:17px/1.6 Arial,sans-serif;width:min(88%,1160px)}
+nav,footer,.links,summary{display:flex;align-items:center;justify-content:space-between;gap:24px}nav{padding:24px 0;border-bottom:1px solid #b8c5bd;font-size:15px}a{color:inherit;text-decoration:none}a:hover,summary:hover{text-decoration:underline;text-underline-offset:5px}
+.logo{font:bold 28px Arial;letter-spacing:-3px}.logo span,em{color:#bc4c27}
+header{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:6%;padding:7% 0}
+small,code{font:600 12px/1.6 monospace;letter-spacing:1.4px;text-transform:uppercase;color:#336761}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.055em;line-height:1.04}
+h1{font-size:clamp(64px,8.3vw,115px);margin:22px 0}em{font-family:Georgia,serif;font-weight:400}
+h2{font-size:clamp(38px,5vw,68px);margin:18px 0 32px}h3{font-size:28px;letter-spacing:-.035em}
+p{max-width:54ch;color:#445954}header p{font-size:19px;max-width:42ch}.cta{display:inline-block;background:#153c37;color:white;border-radius:40px;padding:13px 24px;margin:14px 20px 0 0}
+figure{margin:0;position:relative}img{width:100%;display:block;border-radius:50% 50% 4px 4px;aspect-ratio:1/1.1;object-fit:cover}
+figure:before{content:"";position:absolute;inset:-12px 12px 12px -12px;border:1px solid #b45634;border-radius:50% 50% 4px 4px;z-index:-1}
+section{border-top:1px solid #a9bbb2;padding:64px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5%}article{border-top:2px solid;padding:20px 0}article h3{margin-top:24px}
+aside{background:#113833;color:#fff;padding:6%;border-radius:8px;margin-bottom:60px}aside p{color:#d6e5dd}aside small,aside a{color:#ffc399}details{border-top:1px solid #63867e;padding:18px 0}summary{cursor:pointer;font-size:19px}summary:after{content:'+'}details[open] summary:after{content:'−'}aside a,article a{display:inline-block;text-decoration:underline;text-underline-offset:5px;margin-top:12px}footer{padding:32px 0;border-top:1px solid;flex-wrap:wrap}
+@media(max-width:760px){header,.grid{grid-template-columns:1fr;gap:22px}header{padding:48px 0}figure{width:88%;margin:28px auto 0}nav,.links{gap:14px;font-size:14px}header p{font-size:17px}section{padding:40px 0}h1{font-size:16vw}aside{padding:30px 6%}footer{font-size:15px}}
+</style></head>
+<body><nav><a class="logo" href="#" aria-label="Home">AA<span>.</span></a><div class="links"><a href="#work">Work</a><a href="#lab">Architecture</a><a href="#contact">Contact ↗</a></div></nav>
+<main><header><div><small>Data Engineer &amp; Architect</small>
+<h1>Aakash<br><em>Aggarwal</em></h1>
+<p>Senior Data Engineer II at <strong>American Express</strong>, based in Gurugram, India.</p>
+<p>I design data platforms for financial services. My work spans streaming events, distributed processing and the checks that keep reporting accurate when pipelines rerun.</p>
+<a class="cta" href="#lab">Explore the demo ↓</a><a href="https://www.linkedin.com/in/aakash-aggarwal/">LinkedIn ↗</a></div>
+<figure><img src="portrait.png" alt="Aakash Aggarwal"></figure></header>
+<section id="work"><small>01 / Selected work</small><h2>From source to report</h2>
+<div class="grid"><article><small>Financial services</small><h3>Data platforms</h3><p>My engineering experience spans American Express and Bank of America. I work with Spark, Airflow and AWS to process data and coordinate pipeline runs.</p></article>
+<article><small>Python development</small><h3>Social monitoring</h3><p>At American Express, I worked on a social media monitoring project with a focus on Python development and performance optimization.</p></article>
+<article><small>Code example</small><h3>Kafka &amp; Avro</h3><p>This Python sample pairs a Kafka producer with a consumer. Follow a record from Avro serialization to the point where the consumer reads it.</p><a href="https://github.com/Aakash10975/Kafka_Avro">Browse the sample ↗</a></article></div></section>
+<aside id="lab"><small>02 / Architecture lab · Python</small><h2>What if a payment<br>arrives twice?</h2><p>Four synthetic events arrive in sequence. One is a retry. Another is a late refund. Expand each step to follow the balance.</p>
+<details open><summary>01 &nbsp; Two payments · $160</summary><p>Payment A adds $100 on Monday. Payment B adds $60 on Tuesday. Each carries an event ID and a business date.</p></details>
+<details><summary>02 &nbsp; A retry · $160</summary><p>Payment A arrives again. Its ID, date and amount match the first record, so the total stays at $160. A different amount under the same ID raises an error for investigation.</p></details>
+<details><summary>03 &nbsp; A late refund · $140</summary><p>A $20 refund arrives after Tuesday’s payment but belongs to Monday. Grouping by business date brings Monday to $80 and leaves Tuesday at $60.</p></details>
+<p>The sample keeps IDs in memory for one run. For a live stream, I’d persist them and commit each ID with its balance update in one transaction so a restart can safely replay the event.</p>
+<a href="https://github.com/Aakash10975/aakash-portfolio/blob/main/replay.py">Read the Python demo ↗</a></aside>
+<section id="contact"><small>03 / Contact</small><h2>Let’s talk <em>data.</em></h2><a class="cta" href="mailto:aakash10975@gmail.com">aakash10975@gmail.com ↗</a></section></main>
+<footer>Aakash Aggarwal<div class="links"><a href="https://github.com/Aakash10975">GitHub ↗</a><a href="https://www.linkedin.com/in/aakash-aggarwal/">LinkedIn ↗</a><a href="#">Top ↑</a></div></footer></body></html>
